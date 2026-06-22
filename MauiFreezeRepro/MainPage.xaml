@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiFreezeRepro"
+             x:Class="MauiFreezeRepro.MainPage"
+             BackgroundColor="Black">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- MainGrid mimicking GnollHack's GamePage MainGrid -->
+        <Grid x:Name="MainGrid" Grid.Row="0" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+            <!-- The custom ContentView with NO explicit background -->
+            <local:MyCustomContentView x:Name="MainCanvasView" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
+                    <Label 
+                        x:Name="StatusLabel" 
+                        Text="Tap button to trigger level change" 
+                        TextColor="White" 
+                        FontSize="24"
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" />
+                    
+                    <Label 
+                        Text="This reproduction simulates GnollHack's level load logic where a transition uses Opacity and FadeToAsync, and waiting on Task.WhenAll. Under .NET MAUI 10.0.60 on iOS, this will freeze/hang forever because the custom ContentView has no background color specified." 
+                        TextColor="LightGray" 
+                        FontSize="14"
+                        LineBreakMode="WordWrap"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"
+                        Margin="20" />
+                </VerticalStackLayout>
+            </local:MyCustomContentView>
+        </Grid>
+
+        <!-- Control Button -->
+        <Button 
+            x:Name="TriggerBtn"
+            Grid.Row="1"
+            Text="Trigger Dungeon Level Change" 
+            Clicked="OnTriggerBugClicked" 
+            HorizontalOptions="Center"
+            Margin="20,20,20,40" 
+            HeightRequest="60"
+            WidthRequest="300"
+            BackgroundColor="#512BD4"
+            TextColor="White" />
+    </Grid>
+
+</ContentPage>
